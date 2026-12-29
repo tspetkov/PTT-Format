@@ -8,7 +8,7 @@ PTT (Position Template Text) is a lightweight, self-describing, UTF-8 text seria
 Core Architecture
 
 PTT combines the schema-driven efficiency of binary serializers with the 20-year human readability of plain UTF-8 text. It is built upon three foundational pillars:
-1. Position (Random Access Indexing): Every PTT file begins with a header index mapping object names to exact relative character offsets (UTF-16 code units, formatted as ObjectName-Offset). Parsers can jump directly to a specific object in O(1) time without reading or parsing the entire file.
+1. Position (Random Access Indexing): Every PTT file begins with a header index mapping object names to exact relative character offsets (UTF-16 code units, formatted as ObjectName-Offset). Parsers can jump directly to a specific object without reading or parsing the entire file.
 2. Template (Self-Describing Schema): Instead of repeating field names for every record (as in JSON or XML) or relying on external schema files (.proto, .xsd), each data block carries its own type definition ([TEMPLATE:Field(Type) ...]) directly ahead of its payload.
 3. Text (Collision-Free UTF-8 Stream): Data is stored as a continuous UTF-8 stream separated by non-printable ASCII control characters (STX, ETX, ESC, FS, GS, RS). Because these characters cannot be accidentally typed via standard keyboard input, text fields can safely contain commas, quotes, colons, or newlines without breaking the structure.
 
