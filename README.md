@@ -21,6 +21,7 @@ A standard PTT container consists of four sequential sections:
 	• Payload: Records separated by \x1C (File Separator) and fields separated by \x1B (Escape), with nested objects supported recursively.
 3. Platform Metadata (Platform): Identifies the runtime environment formatting rules (e.g., NET_Framework_4.x) for consistent parsing of dates and decimal separators.
 4. Integrity Seal (\x1E[HASH:...]): A cryptographic SHA-256 checksum calculated over the entire preceding byte stream to detect any unauthorized modification.
+5. Dates are serialized in ISO 8601 format and floating-point numbers use culture-invariant decimal points (.) for cross-platform compatibility.
 
 Control Characters Reference
 
